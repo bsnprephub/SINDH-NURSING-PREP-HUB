@@ -1,0 +1,1805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SINDH NURSING PREP HUB — First Year Biology Complete Mock Test</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        @keyframes shakeInput {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+        .animate-shake { animation: shakeInput 0.35s ease-in-out; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Top Navigation Header -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-teal-600 text-white flex items-center justify-center font-bold text-lg shrink-0 shadow-sm">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+                    </svg>
+                </div>
+                <div class="truncate">
+                    <div class="flex items-center gap-2">
+                        <h1 class="text-sm sm:text-base font-extrabold text-slate-900 truncate">SINDH NURSING PREP HUB</h1>
+                        <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-teal-600 text-white tracking-wide uppercase">BSN Prep Hub</span>
+                    </div>
+                    <p class="text-[11px] sm:text-xs text-slate-500 truncate">BSN Prep Hub &bull; Sindh Textbook Board Class XI &bull; Dream Big &bull; Prepare Smart &bull; Become a Nurse</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0 relative z-50">
+                <button type="button" id="navStudentBtn" onclick="window.switchView('student')" class="cursor-pointer px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-teal-50 text-teal-700 border border-teal-200 transition">
+                    Student Exam
+                </button>
+                <button type="button" id="navTeacherBtn" onclick="window.switchView('teacher')" class="cursor-pointer px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition flex items-center gap-1.5">
+                    <svg class="w-4 h-4 text-slate-600 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                    </svg>
+                    <span class="pointer-events-none">Teacher Results</span>
+                    <span id="liveBadgeCount" class="pointer-events-none ml-0.5 px-1.5 py-0.5 text-[10px] font-bold bg-teal-600 text-white rounded-full">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Floating Toast Notifications -->
+    <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- Custom Confirmation Modal -->
+    <div id="confirmModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-100">
+            <h3 id="confirmTitle" class="text-lg font-bold text-slate-900 mb-2">Submit Final Exam?</h3>
+            <p id="confirmMessage" class="text-sm text-slate-600 mb-6 leading-relaxed">Are you sure you want to submit your test now?</p>
+            <div class="flex items-center justify-end gap-3">
+                <button type="button" id="confirmCancelBtn" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">Cancel</button>
+                <button type="button" id="confirmOkBtn" class="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-teal-600 hover:bg-teal-700 shadow-sm transition">Yes, Submit Now</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+        <!-- ========================================================= -->
+        <!-- VIEW 1: STUDENT PORTAL                                    -->
+        <!-- ========================================================= -->
+        <section id="studentSection" class="space-y-6">
+
+            <!-- SCREEN 1A: Strict Single Attempt Locked Notice -->
+            <div id="attemptLockedCard" class="hidden max-w-xl mx-auto">
+                <div class="bg-white rounded-2xl shadow-sm border border-rose-200 overflow-hidden">
+                    <div class="h-3 bg-rose-600"></div>
+                    <div class="p-6 sm:p-8 text-center space-y-4">
+                        <div class="w-14 h-14 rounded-2xl bg-rose-100 text-rose-700 mx-auto flex items-center justify-center">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-slate-900 text-white">SINDH NURSING PREP HUB</span>
+                            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-3">Attempt Already Used / Exam Locked</h2>
+                            <p id="lockedAttemptDetail" class="text-sm text-slate-600 mt-2 leading-relaxed">
+                                Only one exam attempt is permitted per student on this browser/device. Your attempt has already been recorded.
+                            </p>
+                        </div>
+                        <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 text-xs text-slate-600">
+                            If you already submitted your test, tap <strong>Send Result on WhatsApp</strong> below to ensure your teacher has received your official result code.
+                        </div>
+                        <div id="lockedResendActions" class="hidden pt-1 flex flex-wrap items-center justify-center gap-2.5">
+                            <button type="button" onclick="window.sendResultViaWhatsApp()" class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-xs transition cursor-pointer">
+                                Send Result on WhatsApp
+                            </button>
+                            <button type="button" onclick="window.copyStudentResultCode()" class="px-4 py-3 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-bold shadow-xs transition cursor-pointer">
+                                Copy Result Code
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SCREEN 1B: Student Registration Form -->
+            <div id="registrationCard" class="max-w-2xl mx-auto">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="h-3 bg-gradient-to-r from-teal-600 via-emerald-500 to-cyan-600"></div>
+                    <div class="p-6 sm:p-8">
+                        <div class="flex flex-wrap items-center gap-2 mb-3">
+                            <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-slate-900 text-white shadow-2xs">SINDH NURSING PREP HUB</span>
+                            <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-teal-50 text-teal-700 border border-teal-200">First Year Biology &ndash; Complete Mock Test (Class XI &bull; Sindh Textbook Board &bull; 100 MCQs &bull; 60 Minutes)</span>
+                        </div>
+                        <h2 class="text-2xl font-extrabold text-slate-900 mb-1">First Year Biology &ndash; Complete Mock Test</h2>
+                        <p class="text-xs font-bold text-teal-700 uppercase tracking-wider mb-3">Dream Big &bull; Prepare Smart &bull; Become a Nurse</p>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                            <strong>BSN Prep Hub &bull; Sindh Textbook Board Class XI</strong> mock test (Total MCQs: 100 | Total Marks: 100 | Time Allowed: 60 Minutes). Enter your details carefully before starting.
+                        </p>
+
+                        <form id="studentRegForm" onsubmit="window.startExam(event)" class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-semibold text-slate-700 mb-1.5">Student Full Name <span class="text-rose-500">*</span></label>
+                                <input type="text" id="stuName" required placeholder="e.g., Ayesha Siddiqui" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 outline-none text-sm transition">
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-semibold text-slate-700 mb-1.5">Father's Name / Roll No. <span class="text-rose-500">*</span></label>
+                                    <input type="text" id="stuRoll" required placeholder="e.g., Muhammad Tariq / BSN-104" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 outline-none text-sm transition">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-semibold text-slate-700 mb-1.5">City / District (Sindh) <span class="text-rose-500">*</span></label>
+                                    <input type="text" id="stuCity" required placeholder="e.g., Karachi, Hyderabad, Sukkur, Larkana" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 outline-none text-sm transition">
+                                </div>
+                            </div>
+
+                            <div class="bg-amber-50/80 rounded-xl p-4 border border-amber-200 text-xs text-slate-700 space-y-1.5">
+                                <p class="font-bold text-amber-950">Important Exam Rules (SINDH NURSING PREP HUB):</p>
+                                <ul class="list-disc pl-4 space-y-1">
+                                    <li><strong>Single Attempt Only:</strong> Once you click <em>Start Exam</em>, this device/browser will lock against re-attempts. Do not close or refresh your browser during the test.</li>
+                                    <li>Total Questions: <strong>100 MCQs</strong> | Total Marks: <strong>100</strong> | Time Allowed: <strong>60 Minutes</strong> (Auto-submits at 00:00).</li>
+                                    <li>After submission, tap <strong>Send Result on WhatsApp</strong> to forward your result code to your teacher and review the Official Right Options Key.</li>
+                                </ul>
+                            </div>
+
+                            <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3">
+                                <span class="text-xs text-slate-500 flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-teal-500"></span> BSN Prep Hub &bull; 100 MCQs Ready
+                                </span>
+                                <button type="button" id="startExamBtn" onclick="window.startExam(event)" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm shadow-md shadow-teal-600/20 transition flex items-center justify-center gap-2 cursor-pointer">
+                                    <span>Start Exam</span>
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SCREEN 1C: Active Exam Workspace -->
+            <div id="examWorkspace" class="hidden space-y-4">
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-full bg-teal-100 text-teal-800 font-bold flex items-center justify-center text-sm" id="avatarInitials">ST</div>
+                        <div>
+                            <p class="text-sm font-bold text-slate-900" id="activeStudentLabel">Student Name</p>
+                            <p class="text-xs text-slate-500" id="activeRollLabel">Roll No / City</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-3 sm:gap-5">
+                        <div class="text-right">
+                            <p class="text-[11px] uppercase tracking-wider font-semibold text-slate-400">Answered</p>
+                            <p class="text-sm font-bold text-slate-800"><span id="answeredCounter" class="text-teal-600">0</span> / 100</p>
+                        </div>
+
+                        <div class="h-8 w-px bg-slate-200"></div>
+
+                        <div class="flex items-center gap-2 bg-slate-900 text-white px-3.5 py-2 rounded-xl shadow-xs">
+                            <svg class="w-4 h-4 text-teal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            <span id="timerDisplay" class="font-mono font-bold text-sm sm:text-base tracking-tight">60:00</span>
+                        </div>
+
+                        <button type="button" onclick="window.promptSubmitExam()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition cursor-pointer">
+                            Submit Exam
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Main Exam Grid -->
+                <div id="examGrid" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <div class="lg:col-span-8 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-8 space-y-6">
+                        <div class="flex items-center justify-between gap-2 pb-4 border-b border-slate-100">
+                            <span class="px-3 py-1 rounded-lg bg-teal-50 text-teal-700 font-bold text-xs sm:text-sm">
+                                Question <span id="qCurrentNum">1</span> of 100
+                            </span>
+                            <div class="flex items-center gap-2">
+                                <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 text-xs font-medium">Class XI Biology</span>
+                                <button type="button" onclick="window.toggleFlagQuestion()" id="flagBtn" class="px-2.5 py-1 rounded-md border border-slate-200 text-slate-600 hover:bg-amber-50 hover:text-amber-700 hover:border-amber-200 text-xs font-semibold transition flex items-center gap-1 cursor-pointer">
+                                    <span>&#9873;</span> <span id="flagBtnText">Flag for Review</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3 id="qText" class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed">
+                                Loading question...
+                            </h3>
+                        </div>
+
+                        <div id="optionsList" class="space-y-3"></div>
+
+                        <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                            <div class="flex items-center gap-2">
+                                <button type="button" onclick="window.prevQuestion()" id="prevQBtn" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 disabled:opacity-40 transition cursor-pointer">
+                                    &larr; Previous
+                                </button>
+                                <button type="button" onclick="window.clearCurrentResponse()" class="px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-500 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer">
+                                    Clear Selection
+                                </button>
+                            </div>
+
+                            <div class="flex items-center gap-2">
+                                <button type="button" onclick="window.nextQuestion()" id="nextQBtn" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-teal-600 hover:bg-teal-700 text-white shadow-xs transition cursor-pointer">
+                                    Next &rarr;
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h4 class="text-sm font-bold text-slate-900">Question Palette (1&ndash;100)</h4>
+                            <span class="text-xs text-slate-500">Tap to jump</span>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-2 text-[11px] font-medium text-slate-600 bg-slate-50 p-2.5 rounded-xl border border-slate-100">
+                            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-xs bg-teal-600 inline-block"></span> Answered</div>
+                            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-xs bg-amber-400 inline-block"></span> Flagged</div>
+                            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-xs bg-slate-200 inline-block"></span> Unanswered</div>
+                        </div>
+
+                        <div id="paletteGrid" class="grid grid-cols-10 gap-1.5 max-h-[360px] overflow-y-auto pr-1"></div>
+
+                        <button type="button" onclick="window.promptSubmitExam()" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold transition shadow-xs cursor-pointer">
+                            Submit Exam
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SCREEN 1D: Submission Confirmation (Hidden Student Score) + WhatsApp Share + Official Right Options Only -->
+            <div id="studentResultView" class="hidden max-w-4xl mx-auto space-y-6">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="h-3 bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-600"></div>
+                    <div class="p-6 sm:p-8 space-y-6">
+                        <div class="pb-5 border-b border-slate-100">
+                            <div class="flex flex-wrap items-center gap-2 mb-2">
+                                <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wide bg-slate-900 text-white">SINDH NURSING PREP HUB</span>
+                                <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wide bg-emerald-100 text-emerald-800">&#10003; Submitted</span>
+                            </div>
+                            <h2 class="text-2xl font-extrabold text-slate-900">Exam Submitted Successfully &mdash; SINDH NURSING PREP HUB</h2>
+                            <p class="text-xs font-semibold text-teal-700 mt-1">Dream Big &bull; Prepare Smart &bull; Become a Nurse</p>
+                        </div>
+
+                        <!-- Candidate Summary Grid (NO score, marks, percentage, or pass/fail shown) -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                            <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/80">
+                                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Student Name</p>
+                                <p id="confStudentName" class="text-sm font-extrabold text-slate-900 mt-0.5 truncate">-</p>
+                            </div>
+                            <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/80">
+                                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Father's Name / Roll No.</p>
+                                <p id="confStudentRoll" class="text-sm font-extrabold text-slate-900 mt-0.5 truncate">-</p>
+                            </div>
+                            <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/80">
+                                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">District / City</p>
+                                <p id="confStudentCity" class="text-sm font-extrabold text-slate-900 mt-0.5 truncate">-</p>
+                            </div>
+                            <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200/80">
+                                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Time Taken</p>
+                                <p id="confTimeTaken" class="text-sm font-extrabold text-teal-700 mt-0.5 font-mono">-</p>
+                            </div>
+                        </div>
+
+                        <!-- Prominent WhatsApp Result Sharing Box -->
+                        <div class="bg-emerald-50/90 border border-emerald-200 rounded-2xl p-5 sm:p-6 space-y-4">
+                            <div class="space-y-1">
+                                <h3 class="text-base font-extrabold text-emerald-950">Send Your Result to SINDH NURSING PREP HUB Teacher</h3>
+                                <p id="syncSaveBanner" class="text-xs sm:text-sm text-emerald-800 leading-relaxed">
+                                    Your test attempt is complete and locked. Individual scores are compiled exclusively by <strong>SINDH NURSING PREP HUB</strong>. Tap <strong>Send Result on WhatsApp</strong> below to transmit your encrypted Result Code to your teacher.
+                                </p>
+                            </div>
+
+                            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                                <button type="button" onclick="window.sendResultViaWhatsApp()" class="px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold shadow-md shadow-emerald-600/20 transition flex items-center justify-center gap-2 cursor-pointer">
+                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                                    </svg>
+                                    <span>Send Result on WhatsApp</span>
+                                </button>
+                                <button type="button" onclick="window.copyStudentResultCode()" class="px-5 py-3.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-bold shadow-xs transition cursor-pointer">
+                                    Copy Result Code
+                                </button>
+                            </div>
+
+                            <div class="bg-white/95 rounded-xl p-3 border border-emerald-200">
+                                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Official Encrypted Result Code</p>
+                                <code id="studentResultCodeBox" class="block text-xs font-mono text-slate-800 break-all select-all"></code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Official Answer Key (Right Options Only — No student answer comparison or score reveal) -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                        <div>
+                            <h3 class="text-lg font-extrabold text-slate-900">Official Answer Key (Right Options Only)</h3>
+                            <p class="text-xs text-slate-500">SINDH NURSING PREP HUB &bull; First Year Biology (Class XI Sindh Textbook Board) &bull; All 100 Correct Options</p>
+                        </div>
+                        <span class="px-3 py-1 rounded-full text-xs font-bold bg-teal-50 text-teal-800 border border-teal-200 self-start sm:self-auto">100 Right Options</span>
+                    </div>
+                    <div id="officialAnswerKeyContainer" class="space-y-3"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- VIEW 2: TEACHER RESULTS & SETUP (PASSWORD PROTECTED)      -->
+        <!-- ========================================================= -->
+        <section id="teacherSection" class="hidden space-y-6">
+
+            <!-- Restricted Password Gate (Strict password only, zero hints or quick unlock) -->
+            <div id="teacherPinGate" class="max-w-md mx-auto bg-white rounded-2xl shadow-md border border-slate-200 p-6 sm:p-8 text-center space-y-5">
+                <div class="w-12 h-12 rounded-2xl bg-slate-900 text-white mx-auto flex items-center justify-center shadow-xs">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h2 class="text-xl font-extrabold text-slate-900">SINDH NURSING PREP HUB &mdash; Teacher Results</h2>
+                    <p class="text-xs text-slate-500 mt-1.5">Enter the authorized teacher password to access student scores, merit lists, result decoding, CSV export, and device lock controls.</p>
+                </div>
+
+                <form id="teacherAuthForm" onsubmit="window.unlockTeacherDashboard(event)" class="space-y-3 text-left">
+                    <div id="teacherPasswordWrapper" class="relative">
+                        <input type="password" id="teacherPasswordInput" autocomplete="off" required placeholder="Enter Teacher Password" onkeydown="if(event.key==='Enter'){window.unlockTeacherDashboard(event);}" class="w-full text-center font-mono text-base pl-4 pr-11 py-3 rounded-xl border border-slate-300 focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20 outline-none transition">
+                        <button type="button" onclick="window.toggleTeacherPasswordVisibility()" aria-label="Show or hide password" class="absolute inset-y-0 right-0 px-3.5 flex items-center text-slate-400 hover:text-slate-700 transition cursor-pointer">
+                            <svg id="eyeIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                            </svg>
+                            <svg id="eyeIconClosed" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"></path>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <p id="teacherAuthError" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2 text-center">
+                        Incorrect password. Access denied.
+                    </p>
+
+                    <button type="submit" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm shadow-xs transition cursor-pointer">
+                        Unlock Teacher Dashboard
+                    </button>
+                </form>
+
+                <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                    <span>SINDH NURSING PREP HUB</span>
+                    <button type="button" onclick="window.switchView('student')" class="text-teal-700 font-semibold hover:underline cursor-pointer">&larr; Back to Student Exam</button>
+                </div>
+            </div>
+
+            <!-- Unlocked Teacher Dashboard -->
+            <div id="teacherDashboardContent" class="hidden space-y-6">
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">SINDH NURSING PREP HUB &bull; Authorized Teacher View</span>
+                        </div>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">First Year Biology &mdash; Merit Leaderboard &amp; Results</h2>
+                        <p class="text-xs text-slate-500 mt-0.5">Decode student Result Codes from WhatsApp, inspect response sheets, export CSV/Excel mark sheets, or reset device locks.</p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <button type="button" onclick="window.exportResultsCSV()" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs transition flex items-center gap-1.5 cursor-pointer">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                            <span>Export CSV / Excel</span>
+                        </button>
+                        <button type="button" onclick="window.resetDeviceAttemptLock()" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-600 text-white shadow-xs transition cursor-pointer">
+                            Reset Student Attempt Lock on This Device
+                        </button>
+                        <button type="button" onclick="window.lockTeacherDashboard()" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white shadow-xs transition flex items-center gap-1.5 cursor-pointer">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                            <span>Lock Dashboard</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Paste & Decode Student Result Code Box -->
+                <div class="bg-white rounded-2xl p-5 shadow-sm border border-teal-200 space-y-3">
+                    <div>
+                        <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-teal-600"></span>
+                            Paste &amp; Decode Student Result Code from WhatsApp
+                        </h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Paste one or more WhatsApp messages or encrypted Result Codes (<code class="bg-slate-100 px-1 rounded">SNPH-ENC:...</code>) received from students to decode and add them to the Merit Leaderboard.</p>
+                    </div>
+                    <textarea id="importResultCodeInput" rows="2" placeholder="Paste student WhatsApp message or SNPH-ENC:... code(s) here..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-mono focus:border-teal-600 outline-none"></textarea>
+                    <div class="flex items-center justify-end gap-2">
+                        <button type="button" onclick="window.importStudentResultCodes()" class="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold transition shadow-xs cursor-pointer">
+                            Decode &amp; Add to Merit List
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Optional Google Sheets Webhook Setup Panel -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    <button type="button" onclick="window.toggleGoogleSheetSetupPanel()" class="w-full p-5 flex items-center justify-between text-left hover:bg-slate-50/70 transition cursor-pointer">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
+                            <div>
+                                <h3 class="text-sm font-bold text-slate-900">Optional: Google Apps Script Webhook Setup</h3>
+                                <p class="text-xs text-slate-500">Configure an optional Google Sheet Web App URL to auto-log or fetch submissions.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <span id="sheetConfigStatusBadge" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800">Not Configured</span>
+                            <svg id="googleSheetChevron" class="w-5 h-5 text-slate-500 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </div>
+                    </button>
+
+                    <div id="googleSheetSetupBody" class="hidden px-5 pb-5 pt-2 border-t border-slate-100 space-y-4">
+                        <div class="flex flex-col sm:flex-row gap-2.5">
+                            <input type="url" id="googleScriptUrlInput" placeholder="https://script.google.com/macros/s/AKfycb.../exec" class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-mono focus:border-blue-600 outline-none">
+                            <button type="button" onclick="window.saveGoogleScriptUrl()" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition shrink-0 cursor-pointer">
+                                Save URL
+                            </button>
+                            <button type="button" onclick="window.fetchResultsFromGoogleSheet()" id="fetchSheetBtn" class="px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold transition shrink-0 cursor-pointer">
+                                Fetch from Sheet
+                            </button>
+                        </div>
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold text-slate-700">Google Apps Script Code</span>
+                                <button type="button" onclick="window.copyAppsScriptCode()" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition cursor-pointer">
+                                    Copy Script Code
+                                </button>
+                            </div>
+                            <div class="bg-slate-900 text-emerald-300 p-4 rounded-xl font-mono text-xs leading-relaxed max-h-48 overflow-y-auto">
+<pre id="appsScriptCodeBlock">function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(["Timestamp", "Student Name", "Father/Roll No", "District", "Score", "Total", "Percentage", "Status", "Time Taken"]);
+  }
+  var data = JSON.parse(e.postData.contents);
+  sheet.appendRow([
+    data.timestamp || new Date().toLocaleString(),
+    data.name || "",
+    data.rollNo || "",
+    data.city || "",
+    data.score || 0,
+    data.total || 100,
+    data.percentage || "0%",
+    data.status || "",
+    data.timeTaken || ""
+  ]);
+  return ContentService.createTextOutput(JSON.stringify({ result: "success" })).setMimeType(ContentService.MimeType.JSON);
+}
+
+function doGet(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var rows = sheet.getDataRange().getValues();
+  var results = [];
+  for (var i = 1; i &lt; rows.length; i++) {
+    var r = rows[i];
+    if (!r[1]) continue;
+    results.push({
+      submittedAt: String(r[0]),
+      studentName: String(r[1]),
+      rollNo: String(r[2]),
+      city: String(r[3]),
+      score: Number(r[4]) || 0,
+      percentage: parseFloat(String(r[6]).replace('%', '')) || 0,
+      passed: String(r[7]).toUpperCase() === "PASS",
+      timeTakenFormatted: String(r[8]),
+      sourceLabel: "Google Sheet"
+    });
+  }
+  return ContentService.createTextOutput(JSON.stringify(results)).setMimeType(ContentService.MimeType.JSON);
+}</pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Summary Stats Cards -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+                        <p class="text-xs font-semibold text-slate-500">Total Students Recorded</p>
+                        <p class="text-3xl font-extrabold text-slate-900 mt-1" id="statTotalStudents">0</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+                        <p class="text-xs font-semibold text-slate-500">Highest Score</p>
+                        <p class="text-3xl font-extrabold text-teal-600 mt-1"><span id="statHighestScore">0</span><span class="text-sm font-normal text-slate-400">/100</span></p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+                        <p class="text-xs font-semibold text-slate-500">Class Average Score</p>
+                        <p class="text-3xl font-extrabold text-blue-600 mt-1" id="statAvgScore">0.0</p>
+                    </div>
+                    <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+                        <p class="text-xs font-semibold text-slate-500">Pass Rate (&ge;50%)</p>
+                        <p class="text-3xl font-extrabold text-emerald-600 mt-1" id="statPassRate">0%</p>
+                    </div>
+                </div>
+
+                <!-- Live Merit Leaderboard Table -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="p-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <input type="text" id="teacherSearchInput" oninput="window.renderTeacherTable()" placeholder="Search by student name, roll no, or district..." class="w-full sm:w-80 px-3.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:border-teal-500 outline-none">
+                        <div class="flex items-center gap-2 text-xs text-slate-500">
+                            <span>Sorted by: <strong>Highest Score (Merit Rank)</strong></span>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                                    <th class="py-3.5 px-4">Rank</th>
+                                    <th class="py-3.5 px-4">Student Name</th>
+                                    <th class="py-3.5 px-4">Father / Roll No.</th>
+                                    <th class="py-3.5 px-4">District</th>
+                                    <th class="py-3.5 px-4">Score / 100</th>
+                                    <th class="py-3.5 px-4">Percentage</th>
+                                    <th class="py-3.5 px-4">Time Taken</th>
+                                    <th class="py-3.5 px-4">Timestamp</th>
+                                    <th class="py-3.5 px-4 text-right">Response Sheet</th>
+                                </tr>
+                            </thead>
+                            <tbody id="teacherTableBody" class="divide-y divide-slate-100 text-xs sm:text-sm">
+                                <tr>
+                                    <td colspan="9" class="py-10 text-center text-slate-400">No student results recorded yet. Paste a student Result Code from WhatsApp above.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Selected Student Detailed Inspection Panel -->
+                <div id="studentDetailBox" class="hidden bg-white rounded-2xl shadow-sm border border-teal-200 p-6 space-y-4">
+                    <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                        <div>
+                            <h3 class="text-base font-bold text-slate-900" id="detailBoxTitle">Student Response Sheet</h3>
+                            <p class="text-xs text-slate-500" id="detailBoxSub">Question-by-question response breakdown</p>
+                        </div>
+                        <button type="button" onclick="document.getElementById('studentDetailBox').classList.add('hidden')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700 cursor-pointer">Close Details</button>
+                    </div>
+                    <div id="detailBoxQuestions" class="grid grid-cols-1 md:grid-cols-2 gap-3 max-h-96 overflow-y-auto pr-1"></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Standalone Vanilla JavaScript -->
+    <script>
+        (function() {
+            const GOOGLE_SCRIPT_URL = "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+            const TEACHER_PASSWORD = "Fayaz@110";
+            const ATTEMPT_LOCK_KEY = "sindh_nursing_prep_hub_bio_mock_v1_lock";
+            const LAST_RESULT_KEY = "sindh_nursing_prep_hub_bio_mock_v1_last_result";
+            const SUBMISSIONS_KEY = "sindh_nursing_prep_hub_bio_mock_v1_submissions";
+
+            // In-memory fallback if storage is restricted on file:// or private browsing
+            const memoryStore = {};
+
+            function safeGetStorage(key, type = "local") {
+                try {
+                    const store = type === "session" ? window.sessionStorage : window.localStorage;
+                    if (store) {
+                        const val = store.getItem(key);
+                        if (val !== null && val !== undefined) return val;
+                    }
+                } catch (e) {}
+                return Object.prototype.hasOwnProperty.call(memoryStore, `${type}:${key}`)
+                    ? memoryStore[`${type}:${key}`]
+                    : null;
+            }
+
+            function safeSetStorage(key, value, type = "local") {
+                memoryStore[`${type}:${key}`] = String(value);
+                try {
+                    const store = type === "session" ? window.sessionStorage : window.localStorage;
+                    if (store) store.setItem(key, String(value));
+                } catch (e) {}
+            }
+
+            function safeRemoveStorage(key, type = "local") {
+                delete memoryStore[`${type}:${key}`];
+                try {
+                    const store = type === "session" ? window.sessionStorage : window.localStorage;
+                    if (store) store.removeItem(key);
+                } catch (e) {}
+            }
+
+            function getActiveGoogleScriptUrl() {
+                const saved = safeGetStorage("sindh_nursing_prep_hub_script_url", "local");
+                if (saved && saved.startsWith("https://")) return saved.trim();
+                if (GOOGLE_SCRIPT_URL && GOOGLE_SCRIPT_URL.startsWith("https://")) return GOOGLE_SCRIPT_URL.trim();
+                return "";
+            }
+
+            // =========================================================================
+            // 1. EXACT 100 FIRST YEAR BIOLOGY MCQs & EXACT ANSWER KEY (SINDH BOARD)
+            // =========================================================================
+            const QUESTIONS = [
+                { id: 1, q: "The word Biology is derived from which two Greek words?", options: ["Bio and Logy", "Bios and Logos", "Biota and Logic", "Biome and Logos"], ans: "B" },
+                { id: 2, q: "Which bond is primarily responsible for maintaining the double-helical structure of DNA?", options: ["Ionic bond", "Peptide bond", "Hydrogen bond", "Glycosidic bond"], ans: "C" },
+                { id: 3, q: "Which organelle is known as the powerhouse of the cell?", options: ["Ribosome", "Mitochondrion", "Golgi apparatus", "Lysosome"], ans: "B" },
+                { id: 4, q: "Which of the following statements about viruses is correct?", options: ["They possess both DNA and RNA", "They reproduce independently", "They contain genetic material enclosed in a protein coat", "They possess complete cellular machinery"], ans: "C" },
+                { id: 5, q: "Which branch of Biology deals with the study of plants?", options: ["Zoology", "Botany", "Ecology", "Anatomy"], ans: "B" },
+                { id: 6, q: "Which enzyme breaks down starch into maltose?", options: ["Lipase", "Pepsin", "Amylase", "Trypsin"], ans: "C" },
+                { id: 7, q: "The basic structural and functional unit of life is:", options: ["Tissue", "Organ", "Cell", "Organ system"], ans: "C" },
+                { id: 8, q: "Which kingdom contains organisms that are mostly unicellular and eukaryotic?", options: ["Monera", "Protista", "Plantae", "Animalia"], ans: "B" },
+                { id: 9, q: "Which of the following is a monosaccharide?", options: ["Sucrose", "Maltose", "Glucose", "Starch"], ans: "C" },
+                { id: 10, q: "In C4 plants, the initial fixation of carbon dioxide takes place in:", options: ["Bundle sheath cells", "Mesophyll cells", "Guard cells", "Epidermal cells"], ans: "B" },
+                { id: 11, q: "Which gas is released during photosynthesis?", options: ["Carbon dioxide", "Nitrogen", "Oxygen", "Hydrogen"], ans: "C" },
+                { id: 12, q: "Which organelle modifies, packages and transports proteins?", options: ["Nucleus", "Golgi apparatus", "Ribosome", "Centriole"], ans: "B" },
+                { id: 13, q: "Which kingdom includes mushrooms?", options: ["Plantae", "Protista", "Fungi", "Monera"], ans: "C" },
+                { id: 14, q: "The main function of xylem is to transport:", options: ["Food", "Water and minerals", "Hormones only", "Oxygen"], ans: "B" },
+                { id: 15, q: "Which vitamin is synthesized in human skin in the presence of sunlight?", options: ["Vitamin A", "Vitamin B12", "Vitamin C", "Vitamin D"], ans: "D" },
+                { id: 16, q: "Competitive enzyme inhibitors compete with the substrate for:", options: ["Cell membrane", "Active site", "Nucleus", "Ribosome"], ans: "B" },
+                { id: 17, q: "Which organ pumps blood throughout the human body?", options: ["Lungs", "Liver", "Heart", "Kidney"], ans: "C" },
+                { id: 18, q: "Which type of nutrition is commonly found in fungi?", options: ["Autotrophic", "Saprotrophic", "Photosynthetic", "Holozoic"], ans: "B" },
+                { id: 19, q: "Which molecule stores hereditary information in most living organisms?", options: ["ATP", "DNA", "Glucose", "Lipid"], ans: "B" },
+                { id: 20, q: "Which blood cells transport oxygen?", options: ["Platelets", "White blood cells", "Red blood cells", "Lymphocytes"], ans: "C" },
+                { id: 21, q: "Which part of a plant absorbs water from the soil?", options: ["Leaf", "Flower", "Root", "Fruit"], ans: "C" },
+                { id: 22, q: "Which stage of cellular respiration produces the greatest amount of ATP?", options: ["Glycolysis", "Krebs cycle", "Electron transport chain", "Fermentation"], ans: "C" },
+                { id: 23, q: "Bacteria belong to which kingdom in the five-kingdom classification?", options: ["Protista", "Monera", "Fungi", "Plantae"], ans: "B" },
+                { id: 24, q: "Which structure controls the movement of substances into and out of the cell?", options: ["Cell wall", "Plasma membrane", "Nucleolus", "Chromosome"], ans: "B" },
+                { id: 25, q: "Which enzyme is present in saliva?", options: ["Pepsin", "Trypsin", "Amylase", "Lipase"], ans: "C" },
+                { id: 26, q: "Which is a characteristic feature of Kingdom Plantae?", options: ["Absence of cell wall", "Cellulose cell wall", "Absence of nucleus", "Heterotrophic nutrition in all members"], ans: "B" },
+                { id: 27, q: "The site of photosynthesis in plant cells is:", options: ["Mitochondrion", "Chloroplast", "Ribosome", "Nucleus"], ans: "B" },
+                { id: 28, q: "Which is the correct sequence of biological organization?", options: ["Cell → Tissue → Organ → Organ system → Organism", "Tissue → Cell → Organ → Organism → Organ system", "Organ → Cell → Tissue → Organism → Organ system", "Cell → Organ → Tissue → Organism → Organ system"], ans: "A" },
+                { id: 29, q: "Which blood vessels carry blood away from the heart?", options: ["Veins", "Arteries", "Capillaries", "Venules"], ans: "B" },
+                { id: 30, q: "Which of the following is a polysaccharide?", options: ["Glucose", "Fructose", "Starch", "Ribose"], ans: "C" },
+                { id: 31, q: "Which organelle contains digestive enzymes?", options: ["Lysosome", "Ribosome", "Chloroplast", "Nucleolus"], ans: "A" },
+                { id: 32, q: "Which gas is taken in by humans during normal respiration?", options: ["Carbon dioxide", "Oxygen", "Nitrogen", "Methane"], ans: "B" },
+                { id: 33, q: "Photolysis of water during photosynthesis produces:", options: ["Carbon dioxide and glucose", "Oxygen, electrons and protons", "ATP and glucose directly", "Starch and oxygen"], ans: "B" },
+                { id: 34, q: "Which nitrogenous base is found in RNA but not in DNA?", options: ["Adenine", "Guanine", "Thymine", "Uracil"], ans: "D" },
+                { id: 35, q: "Which organism is commonly used in the study of fermentation?", options: ["Amoeba", "Yeast", "Hydra", "Spirogyra"], ans: "B" },
+                { id: 36, q: "Which of the following is NOT a characteristic of living organisms?", options: ["Growth", "Reproduction", "Metabolism", "Absence of cellular organization in all organisms"], ans: "D" },
+                { id: 37, q: "Which organ produces bile?", options: ["Pancreas", "Stomach", "Liver", "Small intestine"], ans: "C" },
+                { id: 38, q: "The movement of water across a selectively permeable membrane is called:", options: ["Diffusion", "Osmosis", "Active transport", "Translocation"], ans: "B" },
+                { id: 39, q: "Which blood component helps in clotting?", options: ["RBCs", "WBCs", "Platelets", "Plasma water"], ans: "C" },
+                { id: 40, q: "Which statement about enzymes is correct?", options: ["Every enzyme acts on all substrates", "Enzymes show substrate specificity", "Substrates permanently destroy enzymes", "Enzymes are consumed during every reaction"], ans: "B" },
+                { id: 41, q: "Which organism belongs to Kingdom Protista?", options: ["Mushroom", "Amoeba", "Human", "Pine tree"], ans: "B" },
+                { id: 42, q: "Which structures in the lungs provide a large surface area for gaseous exchange?", options: ["Trachea", "Bronchi", "Alveoli", "Larynx"], ans: "C" },
+                { id: 43, q: "Which of the following is a protein?", options: ["Cellulose", "Glycogen", "Haemoglobin", "Starch"], ans: "C" },
+                { id: 44, q: "Which process releases energy from glucose in the absence of oxygen?", options: ["Aerobic respiration", "Anaerobic respiration", "Photosynthesis", "Transpiration"], ans: "B" },
+                { id: 45, q: "Which plant tissue transports manufactured food?", options: ["Xylem", "Phloem", "Epidermis", "Cork"], ans: "B" },
+                { id: 46, q: "The first stable product of the Calvin cycle in C3 plants is:", options: ["Oxaloacetic acid", "3-phosphoglyceric acid", "Pyruvic acid", "Acetyl CoA"], ans: "B" },
+                { id: 47, q: "Which organisms have cell walls made mainly of chitin?", options: ["Green algae", "Fungi", "Animals", "Bacteria"], ans: "B" },
+                { id: 48, q: "Which organelle contains genetic material and controls cellular activities?", options: ["Vacuole", "Nucleus", "Golgi body", "Lysosome"], ans: "B" },
+                { id: 49, q: "Immunity produced by antibodies transferred from mother to baby through the placenta is:", options: ["Active natural immunity", "Passive natural immunity", "Active artificial immunity", "Passive artificial immunity"], ans: "B" },
+                { id: 50, q: "According to the fluid mosaic model, the plasma membrane consists of:", options: ["Only proteins", "A phospholipid bilayer with embedded proteins", "A rigid cellulose layer", "Proteins only on the outer surface"], ans: "B" },
+                { id: 51, q: "What is the main source of energy for most ecosystems?", options: ["Moon", "Sun", "Soil", "Water"], ans: "B" },
+                { id: 52, q: "Which enzyme breaks down proteins in the stomach?", options: ["Amylase", "Pepsin", "Maltase", "Lipase"], ans: "B" },
+                { id: 53, q: "Which kingdom includes multicellular organisms that lack chlorophyll and absorb nutrients?", options: ["Fungi", "Plantae", "Monera", "Animalia"], ans: "A" },
+                { id: 54, q: "Why do enzymes become inactive at very high temperatures?", options: ["Substrate concentration decreases", "Their active site may change due to denaturation", "They become carbohydrates", "Their molecular weight increases permanently"], ans: "B" },
+                { id: 55, q: "What is the functional unit of the kidney?", options: ["Neuron", "Nephron", "Alveolus", "Villus"], ans: "B" },
+                { id: 56, q: "Which of the following is a conjugated protein?", options: ["Albumin", "Haemoglobin", "Glycine", "Glucose"], ans: "B" },
+                { id: 57, q: "Which gas is essential for aerobic respiration in humans?", options: ["Oxygen", "Nitrogen", "Helium", "Hydrogen"], ans: "A" },
+                { id: 58, q: "Which group of plants produces seeds but does not produce flowers?", options: ["Bryophytes", "Pteridophytes", "Gymnosperms", "Angiosperms"], ans: "C" },
+                { id: 59, q: "Which component of blood is a liquid medium?", options: ["Platelets", "Plasma", "RBCs", "WBCs"], ans: "B" },
+                { id: 60, q: "In a bacterial cell, genetic material is primarily located in the:", options: ["True nucleus", "Nucleoid region", "Mitochondrion", "Golgi apparatus"], ans: "B" },
+                { id: 61, q: "Which structure is responsible for organizing spindle fibres in animal cells?", options: ["Lysosomes", "Centrioles", "Vacuoles", "Chloroplasts"], ans: "B" },
+                { id: 62, q: "Which type of nutrition involves ingestion of solid food?", options: ["Autotrophic", "Holozoic", "Saprotrophic", "Parasitic"], ans: "B" },
+                { id: 63, q: "What is the main function of stomata?", options: ["Absorption of minerals", "Exchange of gases and regulation of water loss", "Production of seeds", "Transport of food"], ans: "B" },
+                { id: 64, q: "Which of the following is a bacterium?", options: ["Amoeba", "Escherichia coli", "Mushroom", "Paramecium"], ans: "B" },
+                { id: 65, q: "What happens when a plant cell is placed in a strongly hypertonic solution?", options: ["It becomes turgid", "It undergoes plasmolysis", "It bursts immediately", "Its cell wall disappears"], ans: "B" },
+                { id: 66, q: "Which type of white blood cell produces antibodies?", options: ["Red blood cells", "B lymphocytes", "Platelets", "Neutrophils only"], ans: "B" },
+                { id: 67, q: "Which part of the flower develops into a fruit after fertilization?", options: ["Anther", "Ovary", "Stigma", "Petal"], ans: "B" },
+                { id: 68, q: "Which of the following is a product of glycolysis?", options: ["Pyruvate", "Oxygen", "Starch", "Chlorophyll"], ans: "A" },
+                { id: 69, q: "Which organ is responsible for gaseous exchange in humans?", options: ["Heart", "Lungs", "Kidney", "Liver"], ans: "B" },
+                { id: 70, q: "What is the main role of ATP in cells?", options: ["Stores genetic information", "Acts as an immediate energy carrier", "Forms the cell wall", "Forms chromosomes"], ans: "B" },
+                { id: 71, q: "Which kingdom includes photosynthetic and non-photosynthetic eukaryotic organisms?", options: ["Protista", "Animalia", "Fungi", "Mammalia"], ans: "A" },
+                { id: 72, q: "What are the basic building blocks of proteins?", options: ["Fatty acids", "Amino acids", "Monosaccharides", "Nucleotides"], ans: "B" },
+                { id: 73, q: "Which structures prevent the backflow of blood in the human heart?", options: ["Valves", "Septum", "Aorta", "Vena cava"], ans: "A" },
+                { id: 74, q: "What is the main function of the plant cell wall?", options: ["Protein synthesis", "Support and protection", "ATP production", "DNA replication"], ans: "B" },
+                { id: 75, q: "What is the role of RuBisCO in photosynthesis?", options: ["Converts glucose into ATP", "Catalyses carbon dioxide fixation in the Calvin cycle", "Breaks down starch into glucose", "Transports water through xylem"], ans: "B" },
+                { id: 76, q: "Which of the following is the correct scientific name format?", options: ["homo Sapiens", "Homo Sapiens", "Homo sapiens", "HOMO SAPIENS"], ans: "C" },
+                { id: 77, q: "Which organelle is the site of protein synthesis?", options: ["Ribosome", "Lysosome", "Vacuole", "Centriole"], ans: "A" },
+                { id: 78, q: "Which of the following is a characteristic of mammals?", options: ["They have gills throughout life", "They possess mammary glands", "They have feathers", "They are all aquatic"], ans: "B" },
+                { id: 79, q: "The loss of water vapour from aerial parts of plants is called:", options: ["Translocation", "Transpiration", "Respiration", "Germination"], ans: "B" },
+                { id: 80, q: "Which is the correct sequence of viral infection in a susceptible host cell?", options: ["Assembly → Attachment → Penetration → Release", "Attachment → Penetration → Uncoating → Replication", "Replication → Attachment → Assembly → Penetration", "Release → Penetration → Attachment → Replication"], ans: "B" },
+                { id: 81, q: "What is the major function of the large intestine?", options: ["Protein digestion", "Absorption of water and electrolytes", "Production of bile", "Absorption of most digested fats"], ans: "B" },
+                { id: 82, q: "Which blood group is the universal red-cell donor when Rh factor is considered?", options: ["AB positive", "O negative", "A positive", "B negative"], ans: "B" },
+                { id: 83, q: "What is mainly responsible for the upward movement of water through xylem?", options: ["Root hairs only", "Transpiration pull", "Phloem loading", "Photosynthetic pigments"], ans: "B" },
+                { id: 84, q: "Which of the following is a characteristic of Kingdom Animalia?", options: ["Cellulose cell wall", "Absence of a cell wall", "Chloroplasts in all cells", "Prokaryotic cells"], ans: "B" },
+                { id: 85, q: "Where does the Krebs cycle occur in eukaryotic cells?", options: ["Cytoplasm", "Chloroplast stroma", "Mitochondrial matrix", "Nucleus"], ans: "C" },
+                { id: 86, q: "Which enzyme is responsible for the breakdown of fats?", options: ["Amylase", "Lipase", "Pepsin", "Nuclease"], ans: "B" },
+                { id: 87, q: "Which of the following is an invertebrate?", options: ["Fish", "Frog", "Earthworm", "Lizard"], ans: "C" },
+                { id: 88, q: "Which of the following is NOT a component of innate immunity?", options: ["Skin", "Phagocytic cells", "Antibodies produced by specific B cells", "Mucous membranes"], ans: "C" },
+                { id: 89, q: "Which pigment gives green colour to plants?", options: ["Haemoglobin", "Chlorophyll", "Melanin", "Keratin"], ans: "B" },
+                { id: 90, q: "Why is oxygen essential for aerobic respiration?", options: ["It directly breaks glucose into pyruvate", "It acts as the final electron acceptor in the electron transport chain", "It converts ATP into glucose", "It directly produces carbon dioxide during glycolysis"], ans: "B" },
+                { id: 91, q: "Which structure is found in both prokaryotic and eukaryotic cells?", options: ["Nuclear membrane", "Mitochondria", "Ribosomes", "Golgi apparatus"], ans: "C" },
+                { id: 92, q: "Which component of blood helps defend the body against infections?", options: ["RBCs", "WBCs", "Platelets", "Plasma water"], ans: "B" },
+                { id: 93, q: "Which is the main nitrogenous waste excreted by humans?", options: ["Ammonia", "Urea", "Uric acid", "Creatinine only"], ans: "B" },
+                { id: 94, q: "Which part of the human respiratory system contains vocal cords?", options: ["Pharynx", "Larynx", "Bronchioles", "Alveoli"], ans: "B" },
+                { id: 95, q: "Which antigens are present on the red blood cells of a person with blood group AB?", options: ["Neither A nor B", "Both A and B", "Only A", "Only B"], ans: "B" },
+                { id: 96, q: "Which of the following is a characteristic of gymnosperms?", options: ["Seeds enclosed within fruits", "Naked seeds", "Absence of vascular tissues", "Reproduction only through spores"], ans: "B" },
+                { id: 97, q: "What happens to the diaphragm during inhalation?", options: ["It relaxes and moves upward", "It contracts and moves downward", "It closes the trachea", "It stops the movement of ribs"], ans: "B" },
+                { id: 98, q: "Which type of RNA carries amino acids to the ribosome during protein synthesis?", options: ["mRNA", "rRNA", "tRNA", "DNA"], ans: "C" },
+                { id: 99, q: "What happens when substrate concentration increases while enzyme concentration remains constant?", options: ["Reaction rate increases indefinitely", "Reaction rate increases until enzymes become saturated", "Reaction rate immediately becomes zero", "Enzyme is permanently destroyed"], ans: "B" },
+                { id: 100, q: "Which tissue transports organic food materials in plants?", options: ["Xylem", "Phloem", "Collenchyma", "Sclerenchyma"], ans: "B" }
+            ];
+
+            const LETTER_TO_INDEX = { A: 0, B: 1, C: 2, D: 3 };
+            const PREPARED_QUESTIONS = QUESTIONS.map((item) => {
+                const correctIndex = LETTER_TO_INDEX[item.ans];
+                return {
+                    ...item,
+                    correctIndex,
+                    correctLetter: item.ans,
+                    correctText: item.options[correctIndex]
+                };
+            });
+
+            // =========================================================================
+            // 2. ENCRYPTED BASE64 RESULT CODE HELPERS (SNPH-ENC:...)
+            // =========================================================================
+            function encodeResultCode(payloadObj) {
+                const jsonStr = JSON.stringify(payloadObj);
+                const bytes = new TextEncoder().encode(jsonStr);
+                let binary = "";
+                for (let i = 0; i < bytes.length; i++) {
+                    binary += String.fromCharCode(bytes[i]);
+                }
+                return "SNPH-ENC:" + btoa(binary);
+            }
+
+            function decodeResultCode(token) {
+                const trimmed = String(token || "").trim();
+                if (!trimmed.startsWith("SNPH-ENC:")) return null;
+                try {
+                    const b64 = trimmed.slice(9);
+                    const binary = atob(b64);
+                    const bytes = new Uint8Array(binary.length);
+                    for (let i = 0; i < binary.length; i++) {
+                        bytes[i] = binary.charCodeAt(i);
+                    }
+                    const jsonStr = new TextDecoder().decode(bytes);
+                    const obj = JSON.parse(jsonStr);
+                    if (obj && obj.n && typeof obj.s === "number") {
+                        return obj;
+                    }
+                } catch (e) {}
+                return null;
+            }
+
+            // =========================================================================
+            // 3. STATE & STRICT SINGLE-ATTEMPT LOCK MANAGEMENT
+            // =========================================================================
+            let allSubmissions = [];
+            try {
+                const rawSubs = safeGetStorage(SUBMISSIONS_KEY, "local");
+                if (rawSubs) {
+                    const parsed = JSON.parse(rawSubs);
+                    if (Array.isArray(parsed)) allSubmissions = parsed;
+                }
+            } catch (e) {
+                allSubmissions = [];
+            }
+
+            let latestStudentRecord = null;
+            try {
+                const savedLast = safeGetStorage(LAST_RESULT_KEY, "local");
+                if (savedLast) latestStudentRecord = JSON.parse(savedLast);
+            } catch (e) {
+                latestStudentRecord = null;
+            }
+
+            function persistLocalSubmissions() {
+                try {
+                    safeSetStorage(SUBMISSIONS_KEY, JSON.stringify(allSubmissions), "local");
+                } catch (e) {}
+                const badge = document.getElementById("liveBadgeCount");
+                if (badge) badge.textContent = allSubmissions.length;
+            }
+
+            let examState = {
+                studentName: "",
+                rollNo: "",
+                city: "",
+                currentIdx: 0,
+                answers: new Array(100).fill(null),
+                flagged: new Array(100).fill(false),
+                secondsRemaining: 60 * 60,
+                timerInterval: null,
+                isSubmitted: false
+            };
+
+            let teacherUnlocked = false;
+
+            function evaluateAttemptLockOnLoad() {
+                const lockRaw = safeGetStorage(ATTEMPT_LOCK_KEY, "local");
+                const regCard = document.getElementById("registrationCard");
+                const lockedCard = document.getElementById("attemptLockedCard");
+                const detailEl = document.getElementById("lockedAttemptDetail");
+                const resendBox = document.getElementById("lockedResendActions");
+
+                if (lockRaw) {
+                    if (regCard) regCard.classList.add("hidden");
+                    if (lockedCard) lockedCard.classList.remove("hidden");
+                    try {
+                        const info = JSON.parse(lockRaw);
+                        if (detailEl && info && info.name) {
+                            detailEl.textContent = `Attempt already used on this device by ${info.name} (${info.rollNo || ""}) at ${info.time || "earlier"}. Only one attempt is permitted per student.`;
+                        }
+                    } catch (e) {}
+                    if (latestStudentRecord && resendBox) {
+                        resendBox.classList.remove("hidden");
+                    }
+                } else {
+                    if (lockedCard) lockedCard.classList.add("hidden");
+                    if (regCard) regCard.classList.remove("hidden");
+                }
+            }
+
+            // =========================================================================
+            // 4. TOAST & VIEW NAVIGATION
+            // =========================================================================
+            window.showToast = function(msg, type = "info") {
+                const container = document.getElementById("toastContainer");
+                if (!container) return;
+                const toast = document.createElement("div");
+                const colors = type === "error"
+                    ? "bg-rose-600 text-white"
+                    : type === "success"
+                    ? "bg-emerald-700 text-white"
+                    : "bg-slate-900 text-white";
+                toast.className = `${colors} px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-medium pointer-events-auto transition-all duration-300`;
+                toast.textContent = msg;
+                container.appendChild(toast);
+                setTimeout(() => {
+                    toast.style.opacity = "0";
+                    setTimeout(() => {
+                        if (toast.parentNode) toast.parentNode.removeChild(toast);
+                    }, 300);
+                }, 3500);
+            };
+
+            window.switchView = function(view) {
+                const studentSec = document.getElementById("studentSection");
+                const teacherSec = document.getElementById("teacherSection");
+                const navStu = document.getElementById("navStudentBtn");
+                const navTea = document.getElementById("navTeacherBtn");
+                const pinGate = document.getElementById("teacherPinGate");
+                const dashContent = document.getElementById("teacherDashboardContent");
+
+                if (view === "student") {
+                    if (studentSec) studentSec.classList.remove("hidden");
+                    if (teacherSec) teacherSec.classList.add("hidden");
+                    if (navStu) navStu.className = "cursor-pointer px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-teal-50 text-teal-700 border border-teal-200 transition";
+                    if (navTea) navTea.className = "cursor-pointer px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition flex items-center gap-1.5";
+                } else {
+                    if (studentSec) studentSec.classList.add("hidden");
+                    if (teacherSec) teacherSec.classList.remove("hidden");
+                    if (navTea) navTea.className = "cursor-pointer px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-teal-50 text-teal-700 border border-teal-200 transition flex items-center gap-1.5";
+                    if (navStu) navStu.className = "cursor-pointer px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition";
+
+                    if (teacherUnlocked) {
+                        if (pinGate) pinGate.classList.add("hidden");
+                        if (dashContent) dashContent.classList.remove("hidden");
+                        window.updateSheetSettingsUI();
+                        window.renderTeacherDashboard();
+                    } else {
+                        if (dashContent) dashContent.classList.add("hidden");
+                        if (pinGate) pinGate.classList.remove("hidden");
+                        const errEl = document.getElementById("teacherAuthError");
+                        if (errEl) errEl.classList.add("hidden");
+                        setTimeout(() => {
+                            const inp = document.getElementById("teacherPasswordInput");
+                            if (inp) inp.focus();
+                        }, 50);
+                    }
+                }
+                try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) { window.scrollTo(0, 0); }
+            };
+
+            // =========================================================================
+            // 5. TEACHER PASSWORD GATE ("Fayaz@110")
+            // =========================================================================
+            window.toggleTeacherPasswordVisibility = function() {
+                const input = document.getElementById("teacherPasswordInput");
+                const openIcon = document.getElementById("eyeIconOpen");
+                const closedIcon = document.getElementById("eyeIconClosed");
+                if (!input) return;
+                if (input.type === "password") {
+                    input.type = "text";
+                    if (openIcon) openIcon.classList.add("hidden");
+                    if (closedIcon) closedIcon.classList.remove("hidden");
+                } else {
+                    input.type = "password";
+                    if (openIcon) openIcon.classList.remove("hidden");
+                    if (closedIcon) closedIcon.classList.add("hidden");
+                }
+            };
+
+            window.unlockTeacherDashboard = function(e) {
+                if (e && typeof e.preventDefault === "function") e.preventDefault();
+                const inputEl = document.getElementById("teacherPasswordInput");
+                const errorEl = document.getElementById("teacherAuthError");
+                const wrapperEl = document.getElementById("teacherPasswordWrapper");
+                const entered = inputEl ? inputEl.value : "";
+
+                if (entered === TEACHER_PASSWORD) {
+                    teacherUnlocked = true;
+                    if (inputEl) {
+                        inputEl.value = "";
+                        inputEl.type = "password";
+                    }
+                    const openIcon = document.getElementById("eyeIconOpen");
+                    const closedIcon = document.getElementById("eyeIconClosed");
+                    if (openIcon) openIcon.classList.remove("hidden");
+                    if (closedIcon) closedIcon.classList.add("hidden");
+                    if (errorEl) errorEl.classList.add("hidden");
+                    const pinGate = document.getElementById("teacherPinGate");
+                    const dashContent = document.getElementById("teacherDashboardContent");
+                    if (pinGate) pinGate.classList.add("hidden");
+                    if (dashContent) dashContent.classList.remove("hidden");
+                    window.updateSheetSettingsUI();
+                    window.renderTeacherDashboard();
+                    window.showToast("SINDH NURSING PREP HUB Teacher Dashboard Unlocked", "success");
+                } else {
+                    if (errorEl) errorEl.classList.remove("hidden");
+                    if (wrapperEl) {
+                        wrapperEl.classList.remove("animate-shake");
+                        void wrapperEl.offsetWidth;
+                        wrapperEl.classList.add("animate-shake");
+                    }
+                    if (inputEl) {
+                        inputEl.focus();
+                        inputEl.select();
+                    }
+                }
+            };
+
+            window.lockTeacherDashboard = function() {
+                teacherUnlocked = false;
+                const inputEl = document.getElementById("teacherPasswordInput");
+                if (inputEl) {
+                    inputEl.value = "";
+                    inputEl.type = "password";
+                }
+                const errEl = document.getElementById("teacherAuthError");
+                if (errEl) errEl.classList.add("hidden");
+                const detailBox = document.getElementById("studentDetailBox");
+                if (detailBox) detailBox.classList.add("hidden");
+                const dashContent = document.getElementById("teacherDashboardContent");
+                const pinGate = document.getElementById("teacherPinGate");
+                if (dashContent) dashContent.classList.add("hidden");
+                if (pinGate) pinGate.classList.remove("hidden");
+                window.showToast("Teacher Dashboard Locked", "info");
+            };
+
+            window.resetDeviceAttemptLock = function() {
+                safeRemoveStorage(ATTEMPT_LOCK_KEY, "local");
+                safeRemoveStorage(LAST_RESULT_KEY, "local");
+                latestStudentRecord = null;
+                if (examState.timerInterval) clearInterval(examState.timerInterval);
+                examState.isSubmitted = false;
+
+                const lockedCard = document.getElementById("attemptLockedCard");
+                const workspace = document.getElementById("examWorkspace");
+                const resView = document.getElementById("studentResultView");
+                const regCard = document.getElementById("registrationCard");
+                const nameInp = document.getElementById("stuName");
+                const rollInp = document.getElementById("stuRoll");
+                const cityInp = document.getElementById("stuCity");
+
+                if (lockedCard) lockedCard.classList.add("hidden");
+                if (workspace) workspace.classList.add("hidden");
+                if (resView) resView.classList.add("hidden");
+                if (regCard) regCard.classList.remove("hidden");
+                if (nameInp) nameInp.value = "";
+                if (rollInp) rollInp.value = "";
+                if (cityInp) cityInp.value = "";
+
+                window.showToast("Student attempt lock on this device has been reset!", "success");
+            };
+
+            // =========================================================================
+            // 6. STUDENT EXAM WORKFLOW & 60-MINUTE TIMER
+            // =========================================================================
+            window.startExam = function(e) {
+                if (e && typeof e.preventDefault === "function") e.preventDefault();
+
+                if (safeGetStorage(ATTEMPT_LOCK_KEY, "local")) {
+                    evaluateAttemptLockOnLoad();
+                    window.showToast("Attempt already used on this device.", "error");
+                    return;
+                }
+
+                const nameInput = document.getElementById("stuName");
+                const rollInput = document.getElementById("stuRoll");
+                const cityInput = document.getElementById("stuCity");
+
+                const name = nameInput ? nameInput.value.trim() : "";
+                const roll = rollInput ? rollInput.value.trim() : "";
+                const city = cityInput ? cityInput.value.trim() : "";
+
+                if (!name) {
+                    window.showToast("Please enter your Student Full Name.", "error");
+                    if (nameInput) nameInput.focus();
+                    return;
+                }
+                if (!roll) {
+                    window.showToast("Please enter your Father's Name / Roll No.", "error");
+                    if (rollInput) rollInput.focus();
+                    return;
+                }
+                if (!city) {
+                    window.showToast("Please enter your City / District.", "error");
+                    if (cityInput) cityInput.focus();
+                    return;
+                }
+
+                // Immediately lock single attempt on this device
+                const startStamp = new Date().toLocaleString("en-PK", { dateStyle: "medium", timeStyle: "short" });
+                safeSetStorage(ATTEMPT_LOCK_KEY, JSON.stringify({
+                    locked: true,
+                    status: "started",
+                    name,
+                    rollNo: roll,
+                    city,
+                    time: startStamp
+                }), "local");
+
+                examState = {
+                    studentName: name,
+                    rollNo: roll,
+                    city: city,
+                    currentIdx: 0,
+                    answers: new Array(100).fill(null),
+                    flagged: new Array(100).fill(false),
+                    secondsRemaining: 60 * 60,
+                    timerInterval: null,
+                    isSubmitted: false
+                };
+
+                const nameEl = document.getElementById("activeStudentLabel");
+                const rollEl = document.getElementById("activeRollLabel");
+                const avatarEl = document.getElementById("avatarInitials");
+
+                if (nameEl) nameEl.textContent = name;
+                if (rollEl) rollEl.textContent = `${roll} • ${city}`;
+                if (avatarEl) {
+                    const initials = name.split(/\s+/).filter(Boolean).map(w => w[0]).join("").slice(0, 2).toUpperCase();
+                    avatarEl.textContent = initials || "ST";
+                }
+
+                const regCard = document.getElementById("registrationCard");
+                const lockedCard = document.getElementById("attemptLockedCard");
+                const resView = document.getElementById("studentResultView");
+                const workspace = document.getElementById("examWorkspace");
+
+                if (regCard) regCard.classList.add("hidden");
+                if (lockedCard) lockedCard.classList.add("hidden");
+                if (resView) resView.classList.add("hidden");
+                if (workspace) workspace.classList.remove("hidden");
+
+                buildPalette();
+                window.renderQuestion(0);
+                startTimer();
+                window.showToast("Exam Started! You have 60 minutes.", "success");
+            };
+
+            function startTimer() {
+                if (examState.timerInterval) clearInterval(examState.timerInterval);
+                updateTimerUI();
+                examState.timerInterval = setInterval(() => {
+                    if (examState.isSubmitted) return;
+                    examState.secondsRemaining--;
+                    updateTimerUI();
+                    if (examState.secondsRemaining <= 0) {
+                        clearInterval(examState.timerInterval);
+                        window.showToast("Time is up! Auto-submitting your exam...", "info");
+                        finalizeExamSubmission();
+                    }
+                }, 1000);
+            }
+
+            function updateTimerUI() {
+                const mins = Math.floor(examState.secondsRemaining / 60);
+                const secs = examState.secondsRemaining % 60;
+                const display = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+                const el = document.getElementById("timerDisplay");
+                if (!el) return;
+                el.textContent = display;
+                if (examState.secondsRemaining <= 300) {
+                    el.classList.add("text-rose-400");
+                } else {
+                    el.classList.remove("text-rose-400");
+                }
+            }
+
+            function buildPalette() {
+                const grid = document.getElementById("paletteGrid");
+                if (!grid) return;
+                grid.innerHTML = "";
+                for (let i = 0; i < 100; i++) {
+                    const btn = document.createElement("button");
+                    btn.type = "button";
+                    btn.id = `pal-${i}`;
+                    btn.textContent = i + 1;
+                    btn.onclick = () => window.renderQuestion(i);
+                    btn.className = "h-8 rounded-lg text-xs font-bold transition flex items-center justify-center bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer";
+                    grid.appendChild(btn);
+                }
+                refreshPaletteColors();
+            }
+
+            function refreshPaletteColors() {
+                let answeredCount = 0;
+                for (let i = 0; i < 100; i++) {
+                    if (examState.answers[i] !== null) answeredCount++;
+                    const btn = document.getElementById(`pal-${i}`);
+                    if (!btn) continue;
+
+                    let cls = "h-8 rounded-lg text-xs font-bold transition flex items-center justify-center cursor-pointer ";
+                    if (i === examState.currentIdx) {
+                        cls += "ring-2 ring-slate-900 ring-offset-1 ";
+                    }
+                    if (examState.flagged[i]) {
+                        cls += "bg-amber-400 text-slate-900";
+                    } else if (examState.answers[i] !== null) {
+                        cls += "bg-teal-600 text-white";
+                    } else {
+                        cls += "bg-slate-100 text-slate-700 hover:bg-slate-200";
+                    }
+                    btn.className = cls;
+                }
+                const counter = document.getElementById("answeredCounter");
+                if (counter) counter.textContent = answeredCount;
+            }
+
+            window.renderQuestion = function(idx) {
+                examState.currentIdx = idx;
+                const item = PREPARED_QUESTIONS[idx];
+                if (!item) return;
+
+                const numEl = document.getElementById("qCurrentNum");
+                const qTextEl = document.getElementById("qText");
+                const flagText = document.getElementById("flagBtnText");
+                const flagBtn = document.getElementById("flagBtn");
+
+                if (numEl) numEl.textContent = idx + 1;
+                if (qTextEl) qTextEl.textContent = `${idx + 1}. ${item.q}`;
+
+                if (flagText && flagBtn) {
+                    if (examState.flagged[idx]) {
+                        flagText.textContent = "Flagged";
+                        flagBtn.className = "px-2.5 py-1 rounded-md border border-amber-300 bg-amber-100 text-amber-800 text-xs font-semibold transition flex items-center gap-1 cursor-pointer";
+                    } else {
+                        flagText.textContent = "Flag for Review";
+                        flagBtn.className = "px-2.5 py-1 rounded-md border border-slate-200 text-slate-600 hover:bg-amber-50 hover:text-amber-700 text-xs font-semibold transition flex items-center gap-1 cursor-pointer";
+                    }
+                }
+
+                const optionsList = document.getElementById("optionsList");
+                if (optionsList) {
+                    optionsList.innerHTML = "";
+                    const letters = ["A", "B", "C", "D"];
+
+                    item.options.forEach((optText, optIdx) => {
+                        const isSelected = examState.answers[idx] === optIdx;
+                        const card = document.createElement("button");
+                        card.type = "button";
+                        card.onclick = () => window.selectOption(optIdx);
+                        card.className = isSelected
+                            ? "w-full text-left p-4 rounded-xl border-2 border-teal-600 bg-teal-50/70 flex items-center gap-3.5 transition shadow-2xs cursor-pointer"
+                            : "w-full text-left p-4 rounded-xl border border-slate-200 hover:border-teal-300 hover:bg-slate-50 flex items-center gap-3.5 transition cursor-pointer";
+
+                        card.innerHTML = `
+                            <span class="w-8 h-8 rounded-lg flex items-center justify-center font-bold text-xs shrink-0 ${isSelected ? "bg-teal-600 text-white" : "bg-slate-100 text-slate-700"}">
+                                ${letters[optIdx]}
+                            </span>
+                            <span class="text-sm sm:text-base font-medium ${isSelected ? "text-teal-950 font-semibold" : "text-slate-800"}">
+                                ${optText}
+                            </span>
+                        `;
+                        optionsList.appendChild(card);
+                    });
+                }
+
+                const prevBtn = document.getElementById("prevQBtn");
+                const nextBtn = document.getElementById("nextQBtn");
+                if (prevBtn) prevBtn.disabled = idx === 0;
+                if (nextBtn) nextBtn.textContent = idx === 99 ? "Save Response ✓" : "Next →";
+                refreshPaletteColors();
+            };
+
+            window.selectOption = function(optIdx) {
+                examState.answers[examState.currentIdx] = optIdx;
+                window.renderQuestion(examState.currentIdx);
+            };
+
+            window.clearCurrentResponse = function() {
+                examState.answers[examState.currentIdx] = null;
+                window.renderQuestion(examState.currentIdx);
+            };
+
+            window.toggleFlagQuestion = function() {
+                examState.flagged[examState.currentIdx] = !examState.flagged[examState.currentIdx];
+                window.renderQuestion(examState.currentIdx);
+            };
+
+            window.prevQuestion = function() {
+                if (examState.currentIdx > 0) window.renderQuestion(examState.currentIdx - 1);
+            };
+
+            window.nextQuestion = function() {
+                if (examState.currentIdx < 99) {
+                    window.renderQuestion(examState.currentIdx + 1);
+                } else {
+                    window.showToast("You reached Question 100. Click 'Submit Exam' when ready!", "info");
+                }
+            };
+
+            window.promptSubmitExam = function() {
+                const answered = examState.answers.filter(a => a !== null).length;
+                const unanswered = 100 - answered;
+                const modal = document.getElementById("confirmModal");
+                const titleEl = document.getElementById("confirmTitle");
+                const msgEl = document.getElementById("confirmMessage");
+                const cancelBtn = document.getElementById("confirmCancelBtn");
+                const okBtn = document.getElementById("confirmOkBtn");
+
+                if (!modal || !titleEl || !msgEl || !cancelBtn || !okBtn) {
+                    finalizeExamSubmission();
+                    return;
+                }
+
+                titleEl.textContent = "Submit Final Exam?";
+                msgEl.innerHTML = `
+                    You have answered <strong>${answered} out of 100</strong> questions (${unanswered} unanswered).<br><br>
+                    Remember: Only one attempt is permitted. After submitting, please send your result to your teacher on WhatsApp.
+                `;
+                modal.classList.remove("hidden");
+                modal.classList.add("flex");
+
+                cancelBtn.onclick = () => {
+                    modal.classList.add("hidden");
+                    modal.classList.remove("flex");
+                };
+                okBtn.onclick = () => {
+                    modal.classList.add("hidden");
+                    modal.classList.remove("flex");
+                    finalizeExamSubmission();
+                };
+            };
+
+            async function finalizeExamSubmission() {
+                if (examState.isSubmitted) return;
+                examState.isSubmitted = true;
+                if (examState.timerInterval) clearInterval(examState.timerInterval);
+
+                const totalSecondsUsed = Math.max(1, (60 * 60) - examState.secondsRemaining);
+                const minsUsed = Math.floor(totalSecondsUsed / 60);
+                const secsUsed = totalSecondsUsed % 60;
+                const formattedTime = `${minsUsed}m ${secsUsed}s`;
+
+                let correctCount = 0;
+                let wrongCount = 0;
+                let skippedCount = 0;
+
+                const letters = ["A", "B", "C", "D"];
+                const compactResponses = PREPARED_QUESTIONS.map((item, idx) => {
+                    const chosenIdx = examState.answers[idx];
+                    const isCorrect = chosenIdx === item.correctIndex;
+                    if (chosenIdx === null) skippedCount++;
+                    else if (isCorrect) correctCount++;
+                    else wrongCount++;
+
+                    return {
+                        qNum: idx + 1,
+                        chosen: chosenIdx !== null ? `${letters[chosenIdx]}) ${item.options[chosenIdx]}` : "Skipped",
+                        correct: `${item.correctLetter}) ${item.correctText}`,
+                        isCorrect
+                    };
+                });
+
+                const score = correctCount;
+                const percentage = Number(((score / 100) * 100).toFixed(1));
+                const passed = score >= 50;
+                const submittedAt = new Date().toLocaleString("en-PK", {
+                    dateStyle: "medium",
+                    timeStyle: "short"
+                });
+
+                // Compact answer vector string (e.g., "B,C,-,A...") for teacher inspection
+                const ansVector = examState.answers.map(a => a === null ? "-" : letters[a]).join("");
+
+                const encryptedCode = encodeResultCode({
+                    v: 1,
+                    n: examState.studentName,
+                    r: examState.rollNo,
+                    c: examState.city,
+                    s: score,
+                    p: percentage,
+                    t: formattedTime,
+                    dt: submittedAt,
+                    av: ansVector
+                });
+
+                const submissionRecord = {
+                    studentName: examState.studentName,
+                    rollNo: examState.rollNo,
+                    city: examState.city,
+                    score,
+                    percentage,
+                    passed,
+                    correctCount,
+                    wrongCount,
+                    skippedCount,
+                    timeTakenSec: totalSecondsUsed,
+                    timeTakenFormatted: formattedTime,
+                    submittedAt,
+                    resultCode: encryptedCode,
+                    responses: JSON.stringify(compactResponses)
+                };
+
+                latestStudentRecord = submissionRecord;
+                safeSetStorage(LAST_RESULT_KEY, JSON.stringify(submissionRecord), "local");
+                safeSetStorage(ATTEMPT_LOCK_KEY, JSON.stringify({
+                    locked: true,
+                    status: "submitted",
+                    name: examState.studentName,
+                    rollNo: examState.rollNo,
+                    city: examState.city,
+                    time: submittedAt
+                }), "local");
+
+                // Optional Google Apps Script Webhook submission
+                const scriptUrl = getActiveGoogleScriptUrl();
+                if (scriptUrl && typeof window.fetch === "function") {
+                    try {
+                        await fetch(scriptUrl, {
+                            method: "POST",
+                            mode: "no-cors",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify({
+                                timestamp: submittedAt,
+                                name: examState.studentName,
+                                rollNo: examState.rollNo,
+                                city: examState.city,
+                                score: score,
+                                total: 100,
+                                percentage: `${percentage}%`,
+                                status: passed ? "PASS" : "FAIL",
+                                timeTaken: formattedTime
+                            })
+                        });
+                    } catch (err) {}
+                }
+
+                allSubmissions.unshift(submissionRecord);
+                allSubmissions.sort((a, b) => (b.score - a.score) || ((a.timeTakenSec || 9999) - (b.timeTakenSec || 9999)));
+                persistLocalSubmissions();
+
+                // Show Submission Confirmation Screen (NO score, marks, percentage, or pass/fail shown)
+                const workspace = document.getElementById("examWorkspace");
+                const resView = document.getElementById("studentResultView");
+                if (workspace) workspace.classList.add("hidden");
+                if (resView) resView.classList.remove("hidden");
+
+                const setElText = (id, val) => {
+                    const el = document.getElementById(id);
+                    if (el) el.textContent = val;
+                };
+
+                setElText("confStudentName", examState.studentName);
+                setElText("confStudentRoll", examState.rollNo);
+                setElText("confStudentCity", examState.city);
+                setElText("confTimeTaken", formattedTime);
+                setElText("studentResultCodeBox", encryptedCode);
+
+                renderOfficialAnswerKeyOnly();
+                try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) { window.scrollTo(0, 0); }
+            }
+
+            // Renders ONLY the 100 questions and their official right options (no student answer comparison or score reveal)
+            function renderOfficialAnswerKeyOnly() {
+                const container = document.getElementById("officialAnswerKeyContainer");
+                if (!container) return;
+                container.innerHTML = "";
+
+                PREPARED_QUESTIONS.forEach((item, idx) => {
+                    const card = document.createElement("div");
+                    card.className = "p-4 rounded-xl border border-slate-200 bg-slate-50/60";
+                    card.innerHTML = `
+                        <div class="flex items-center justify-between gap-2 mb-1">
+                            <span class="text-xs font-extrabold text-teal-700">Question ${idx + 1}</span>
+                            <span class="text-[11px] font-medium text-slate-400">Class XI Biology</span>
+                        </div>
+                        <p class="text-sm font-semibold text-slate-900 mb-2">${item.q}</p>
+                        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-900">
+                            <span>&#10003; Right Option (${item.correctLetter}):</span>
+                            <span>${item.correctText}</span>
+                        </div>
+                    `;
+                    container.appendChild(card);
+                });
+            }
+
+            function copyTextFallback(text, successMsg) {
+                try {
+                    const ta = document.createElement("textarea");
+                    ta.value = text;
+                    ta.style.position = "fixed";
+                    ta.style.opacity = "0";
+                    document.body.appendChild(ta);
+                    ta.focus();
+                    ta.select();
+                    document.execCommand("copy");
+                    document.body.removeChild(ta);
+                    window.showToast(successMsg, "success");
+                } catch (e) {
+                    window.showToast("Copy manually from the code box above.", "info");
+                }
+            }
+
+            window.sendResultViaWhatsApp = function() {
+                if (!latestStudentRecord) return;
+                const r = latestStudentRecord;
+                const msg =
+`*SINDH NURSING PREP HUB — First Year Biology Complete Mock Test*
+Name: ${r.studentName}
+Father/Roll No: ${r.rollNo}
+District: ${r.city}
+Score: ${r.score}/100 (${r.percentage}%)
+Time Taken: ${r.timeTakenFormatted}
+
+Result Code (For Teacher):
+${r.resultCode}`;
+                const waUrl = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+                window.open(waUrl, "_blank", "noopener,noreferrer");
+            };
+
+            window.copyStudentResultCode = function() {
+                if (!latestStudentRecord) return;
+                copyTextFallback(latestStudentRecord.resultCode, "SINDH NURSING PREP HUB Result Code copied!");
+            };
+
+            // =========================================================================
+            // 7. TEACHER DASHBOARD: DECODE RESULT CODES, GOOGLE SHEET & CSV EXPORT
+            // =========================================================================
+            window.toggleGoogleSheetSetupPanel = function() {
+                const body = document.getElementById("googleSheetSetupBody");
+                const chevron = document.getElementById("googleSheetChevron");
+                if (!body) return;
+                const willOpen = body.classList.contains("hidden");
+                body.classList.toggle("hidden", !willOpen);
+                if (chevron) chevron.style.transform = willOpen ? "rotate(180deg)" : "rotate(0deg)";
+            };
+
+            window.updateSheetSettingsUI = function() {
+                const url = getActiveGoogleScriptUrl();
+                const input = document.getElementById("googleScriptUrlInput");
+                const badge = document.getElementById("sheetConfigStatusBadge");
+                if (input && url) input.value = url;
+                if (badge) {
+                    if (url) {
+                        badge.className = "px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 shrink-0";
+                        badge.textContent = "✓ Sheet URL Configured";
+                    } else {
+                        badge.className = "px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 shrink-0";
+                        badge.textContent = "Not Configured";
+                    }
+                }
+            };
+
+            window.saveGoogleScriptUrl = function() {
+                const inputEl = document.getElementById("googleScriptUrlInput");
+                const val = (inputEl ? inputEl.value : "").trim();
+                if (!val) {
+                    safeSetStorage("sindh_nursing_prep_hub_script_url", "", "local");
+                    window.updateSheetSettingsUI();
+                    window.showToast("Google Sheet URL cleared.", "info");
+                    return;
+                }
+                if (!val.startsWith("https://script.google.com/")) {
+                    window.showToast("Please enter a valid https://script.google.com/... Web App URL.", "error");
+                    return;
+                }
+                safeSetStorage("sindh_nursing_prep_hub_script_url", val, "local");
+                window.updateSheetSettingsUI();
+                window.showToast("Google Sheet Web App URL saved!", "success");
+            };
+
+            window.copyAppsScriptCode = function() {
+                const codeEl = document.getElementById("appsScriptCodeBlock");
+                if (!codeEl) return;
+                copyTextFallback(codeEl.textContent, "Google Apps Script code copied!");
+            };
+
+            window.fetchResultsFromGoogleSheet = async function() {
+                const url = getActiveGoogleScriptUrl();
+                if (!url) {
+                    window.showToast("Please save your Google Apps Script Web App URL first.", "error");
+                    return;
+                }
+                const btn = document.getElementById("fetchSheetBtn");
+                const origHtml = btn ? btn.innerHTML : "";
+                if (btn) {
+                    btn.disabled = true;
+                    btn.textContent = "Fetching...";
+                }
+                try {
+                    const res = await fetch(url);
+                    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                    const rows = await res.json();
+                    if (Array.isArray(rows)) {
+                        rows.forEach((row) => {
+                            const score = Number(row.score) || 0;
+                            const pct = row.percentage !== undefined ? Number(row.percentage) : Number(((score / 100) * 100).toFixed(1));
+                            allSubmissions.push({
+                                studentName: row.studentName || "Student",
+                                rollNo: row.rollNo || "-",
+                                city: row.city || "Sindh",
+                                score,
+                                percentage: pct,
+                                passed: score >= 50,
+                                timeTakenSec: 0,
+                                timeTakenFormatted: row.timeTakenFormatted || "-",
+                                submittedAt: row.submittedAt || "Google Sheet",
+                                responses: "[]"
+                            });
+                        });
+                        allSubmissions.sort((a, b) => (b.score - a.score) || ((a.timeTakenSec || 9999) - (b.timeTakenSec || 9999)));
+                        persistLocalSubmissions();
+                        window.renderTeacherDashboard();
+                        window.showToast(`Fetched ${rows.length} record(s) from Google Sheet!`, "success");
+                    } else {
+                        window.showToast("Unexpected data format from Google Sheet.", "error");
+                    }
+                } catch (err) {
+                    window.showToast("Could not fetch from Google Sheet. Check Web App permissions.", "error");
+                } finally {
+                    if (btn) {
+                        btn.disabled = false;
+                        btn.innerHTML = origHtml;
+                    }
+                }
+            };
+
+            function rebuildResponsesFromVector(ansVector) {
+                if (!ansVector || typeof ansVector !== "string" || ansVector.length < 100) return [];
+                const letters = ["A", "B", "C", "D"];
+                return PREPARED_QUESTIONS.map((item, idx) => {
+                    const ch = ansVector[idx] || "-";
+                    const chosenIdx = letters.indexOf(ch);
+                    const isCorrect = chosenIdx === item.correctIndex;
+                    return {
+                        qNum: idx + 1,
+                        chosen: chosenIdx !== -1 ? `${ch}) ${item.options[chosenIdx]}` : "Skipped",
+                        correct: `${item.correctLetter}) ${item.correctText}`,
+                        isCorrect
+                    };
+                });
+            }
+
+            window.importStudentResultCodes = function() {
+                const textarea = document.getElementById("importResultCodeInput");
+                if (!textarea) return;
+                const rawText = textarea.value.trim();
+                if (!rawText) {
+                    window.showToast("Please paste a WhatsApp message or SNPH-ENC Result Code first.", "error");
+                    return;
+                }
+
+                const tokens = rawText.match(/SNPH-ENC:[A-Za-z0-9+/=]+/g) || [];
+                let importedCount = 0;
+
+                tokens.forEach((token) => {
+                    const decoded = decodeResultCode(token);
+                    if (!decoded) return;
+                    const score = Math.max(0, Math.min(100, Number(decoded.s) || 0));
+                    const percentage = decoded.p !== undefined ? Number(decoded.p) : Number(((score / 100) * 100).toFixed(1));
+                    const rebuilt = rebuildResponsesFromVector(decoded.av);
+                    allSubmissions.push({
+                        studentName: String(decoded.n || "Student"),
+                        rollNo: String(decoded.r || "-"),
+                        city: String(decoded.c || "Sindh"),
+                        score,
+                        percentage,
+                        passed: score >= 50,
+                        timeTakenSec: 0,
+                        timeTakenFormatted: String(decoded.t || "-"),
+                        submittedAt: String(decoded.dt || new Date().toLocaleString("en-PK", { dateStyle: "medium", timeStyle: "short" })),
+                        resultCode: token,
+                        responses: JSON.stringify(rebuilt)
+                    });
+                    importedCount++;
+                });
+
+                if (importedCount > 0) {
+                    allSubmissions.sort((a, b) => (b.score - a.score) || ((a.timeTakenSec || 9999) - (b.timeTakenSec || 9999)));
+                    persistLocalSubmissions();
+                    window.renderTeacherDashboard();
+                    textarea.value = "";
+                    window.showToast(`Decoded and added ${importedCount} student result(s) to the Merit Leaderboard!`, "success");
+                } else {
+                    window.showToast("No valid SNPH-ENC:... Result Code found in pasted text.", "error");
+                }
+            };
+
+            window.renderTeacherDashboard = function() {
+                const total = allSubmissions.length;
+                const setStat = (id, v) => {
+                    const el = document.getElementById(id);
+                    if (el) el.textContent = v;
+                };
+
+                setStat("statTotalStudents", total);
+
+                if (total === 0) {
+                    setStat("statHighestScore", "0");
+                    setStat("statAvgScore", "0.0");
+                    setStat("statPassRate", "0%");
+                } else {
+                    const highest = Math.max(...allSubmissions.map(s => Number(s.score) || 0));
+                    const avg = (allSubmissions.reduce((acc, s) => acc + (Number(s.score) || 0), 0) / total).toFixed(1);
+                    const passedCount = allSubmissions.filter(s => (Number(s.score) || 0) >= 50).length;
+                    const passRate = Math.round((passedCount / total) * 100);
+
+                    setStat("statHighestScore", highest);
+                    setStat("statAvgScore", avg);
+                    setStat("statPassRate", `${passRate}%`);
+                }
+
+                window.renderTeacherTable();
+            };
+
+            window.renderTeacherTable = function() {
+                const tbody = document.getElementById("teacherTableBody");
+                const searchInput = document.getElementById("teacherSearchInput");
+                if (!tbody) return;
+                const query = (searchInput ? searchInput.value : "").toLowerCase();
+
+                const filtered = allSubmissions.filter(s =>
+                    (s.studentName || "").toLowerCase().includes(query) ||
+                    (s.rollNo || "").toLowerCase().includes(query) ||
+                    (s.city || "").toLowerCase().includes(query)
+                );
+
+                if (filtered.length === 0) {
+                    tbody.innerHTML = `
+                        <tr>
+                            <td colspan="9" class="py-10 text-center text-slate-400">
+                                ${allSubmissions.length === 0
+                                    ? "No student results recorded yet. Paste a student Result Code from WhatsApp above."
+                                    : "No students match your search filter."}
+                            </td>
+                        </tr>`;
+                    return;
+                }
+
+                tbody.innerHTML = "";
+                filtered.forEach((sub, idx) => {
+                    const rank = allSubmissions.indexOf(sub) + 1;
+                    const scoreVal = Number(sub.score) || 0;
+                    const pctVal = sub.percentage !== undefined ? sub.percentage : ((scoreVal / 100) * 100).toFixed(1);
+                    const tr = document.createElement("tr");
+                    tr.className = "hover:bg-slate-50/80 transition";
+                    tr.innerHTML = `
+                        <td class="py-3.5 px-4 font-extrabold text-slate-700">#${rank}</td>
+                        <td class="py-3.5 px-4 font-bold text-slate-900">${sub.studentName}</td>
+                        <td class="py-3.5 px-4 text-slate-600">${sub.rollNo}</td>
+                        <td class="py-3.5 px-4 text-slate-600">${sub.city || "Sindh"}</td>
+                        <td class="py-3.5 px-4 font-extrabold text-teal-700">${scoreVal} / 100</td>
+                        <td class="py-3.5 px-4 font-semibold text-slate-800">${pctVal}%</td>
+                        <td class="py-3.5 px-4 text-slate-600 font-mono text-xs">${sub.timeTakenFormatted || "-"}</td>
+                        <td class="py-3.5 px-4 text-slate-500 text-xs">${sub.submittedAt || "-"}</td>
+                        <td class="py-3.5 px-4 text-right">
+                            <button type="button" onclick="window.inspectStudentResponses(${idx})" class="px-3 py-1.5 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-700 font-semibold text-xs transition cursor-pointer">
+                                View Sheet
+                            </button>
+                        </td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+                window._currentlyDisplayedSubs = filtered;
+            };
+
+            window.inspectStudentResponses = function(filteredIdx) {
+                const sub = (window._currentlyDisplayedSubs || [])[filteredIdx];
+                if (!sub) return;
+
+                const box = document.getElementById("studentDetailBox");
+                const titleEl = document.getElementById("detailBoxTitle");
+                const subEl = document.getElementById("detailBoxSub");
+                const grid = document.getElementById("detailBoxQuestions");
+                if (!box || !grid) return;
+
+                if (titleEl) titleEl.textContent = `${sub.studentName} (${sub.rollNo}) — Score: ${sub.score}/100 (${sub.percentage}%)`;
+                if (subEl) subEl.textContent = `District: ${sub.city} • Time Taken: ${sub.timeTakenFormatted || "-"} • Submitted: ${sub.submittedAt || "-"}`;
+
+                grid.innerHTML = "";
+
+                let responses = [];
+                try {
+                    responses = typeof sub.responses === "string" ? JSON.parse(sub.responses) : (sub.responses || []);
+                } catch (e) {
+                    responses = [];
+                }
+
+                if (!Array.isArray(responses) || responses.length === 0) {
+                    grid.innerHTML = `<p class="text-xs text-slate-500 col-span-2">Summary record imported (${sub.score}/100).</p>`;
+                } else {
+                    responses.forEach(r => {
+                        const div = document.createElement("div");
+                        div.className = `p-3 rounded-xl border text-xs ${r.isCorrect ? "bg-emerald-50/50 border-emerald-200" : "bg-rose-50/50 border-rose-200"}`;
+                        div.innerHTML = `
+                            <p class="font-bold text-slate-800">Q${r.qNum}: <span class="${r.isCorrect ? "text-emerald-700" : "text-rose-700"}">${r.chosen}</span></p>
+                            ${!r.isCorrect ? `<p class="text-emerald-800 mt-0.5">Right Option: <strong>${r.correct}</strong></p>` : ""}
+                        `;
+                        grid.appendChild(div);
+                    });
+                }
+
+                box.classList.remove("hidden");
+                try { box.scrollIntoView({ behavior: "smooth" }); } catch (e) { box.scrollIntoView(); }
+            };
+
+            window.exportResultsCSV = function() {
+                if (allSubmissions.length === 0) {
+                    window.showToast("No student results available to export yet.", "error");
+                    return;
+                }
+                const headers = ["Portal", "Rank", "Student Name", "Father Name / Roll No", "District", "Score (100)", "Percentage", "Status", "Time Taken", "Submitted At"];
+                const rows = allSubmissions.map((s, idx) => {
+                    const sc = Number(s.score) || 0;
+                    const pct = s.percentage !== undefined ? s.percentage : ((sc / 100) * 100).toFixed(1);
+                    return [
+                        '"SINDH NURSING PREP HUB"',
+                        idx + 1,
+                        `"${String(s.studentName || "").replace(/"/g, '""')}"`,
+                        `"${String(s.rollNo || "").replace(/"/g, '""')}"`,
+                        `"${String(s.city || "").replace(/"/g, '""')}"`,
+                        sc,
+                        `${pct}%`,
+                        sc >= 50 ? "PASS" : "FAIL",
+                        `"${String(s.timeTakenFormatted || "").replace(/"/g, '""')}"`,
+                        `"${String(s.submittedAt || "").replace(/"/g, '""')}"`
+                    ];
+                });
+
+                const csvContent = [headers.join(","), ...rows.map(r => r.join(","))].join("\n");
+                const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = `SINDH_NURSING_PREP_HUB_Biology_Mock_Results_${new Date().toISOString().slice(0, 10)}.csv`;
+                a.click();
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+                window.showToast("SINDH NURSING PREP HUB CSV Mark Sheet downloaded!", "success");
+            };
+
+            function initPortal() {
+                const badge = document.getElementById("liveBadgeCount");
+                if (badge) badge.textContent = allSubmissions.length;
+                window.updateSheetSettingsUI();
+                evaluateAttemptLockOnLoad();
+            }
+
+            if (document.readyState === "loading") {
+                document.addEventListener("DOMContentLoaded", initPortal);
+            } else {
+                initPortal();
+            }
+        })();
+    </script>
+</body>
+</html>
